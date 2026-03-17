@@ -1,0 +1,1 @@
+[Шаблон для Протоколу зустрічі (MoM)](https://docs.google.com/document/d/1yl_Y_A8pDRmmPZQyjAEX7HiK9f1NAdOa/edit?usp=sharing&ouid=106042947423514510790&rtpof=true&sd=true)
