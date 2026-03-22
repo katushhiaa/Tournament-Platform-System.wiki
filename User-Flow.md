@@ -198,10 +198,10 @@ Player: Перехід на сторінку списку турнірів.
 
 ## Блок “Технічна валідація БД”
 
-Users: user_id, full_name, phone, birth_date, email, password, role
-Tournaments: tournament_id, name, game, date, participants_limit, status, organizer_id
-Participants: participant_id, tournament_id, user_id
-Matches: match_id, tournament_id, player1_id, player2_id, result, winner_id
-Results: tournament_id, winner_id, final_status
+* Users: user_id, full_name, phone, birth_date, email, password, role
+* Tournaments: tournament_id, name, game, date, participants_limit, status, organizer_id
+* Participants: participant_id, tournament_id, user_id
+* Matches: match_id, tournament_id, player1_id, player2_id, result, winner_id
+* Results: tournament_id, winner_id, final_status
 
 
