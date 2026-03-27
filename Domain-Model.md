@@ -3,12 +3,16 @@ Domain Model діаграма для концептуальної репрезе
 classDiagram
     class User {
         +string Повне_ім'я
-        +date Дата_народження
         +string Пароль
-        +string Емейл
-        +string Телефон
         +boolean Організатор
     }
+
+    class UserDetails {
+        +string Емейл
+        +string[] Телефони
+        +date Дата_народження
+    }
+
 
     class Tournament {
         +string Назва
@@ -27,18 +31,20 @@ classDiagram
         +integer Кількість_очок_B
     }
 
-    class GameType {
+    class TournamentTheme {
         +string Назва
     }
 
     User "1" -- "*" Tournament : Організовує
     User "*" -- "*" Tournament : Бере участь (Учасник)
-    Tournament "*" -- "1" GameType : має
+    Tournament "*" -- "1" TournamentTheme : має
     Tournament "1" -- "*" Match : Містить
 
     Match "*" -- "1" User : Гравець А
     Match "*" -- "1" User : Гравець Б
     Match "*" -- "1" User : Переможець
+
+    User "1" -- "1" UserDetails : Володіє
 ```
 
 
