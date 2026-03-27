@@ -5,6 +5,7 @@ classDiagram
         +string Повне_ім'я
         +string Пароль
         +boolean Організатор
+        +enum Стан_акаунту
     }
 
     class UserDetails {
