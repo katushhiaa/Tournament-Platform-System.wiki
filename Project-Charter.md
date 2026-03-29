@@ -39,7 +39,10 @@ Product Vision: Створити централізовану платформу
 
 **Етап 8:** Захист (Live Demo) — презентація продукту перед комісією. 
 ### 7. Ресурси та інструменти
-**Стек**:Vue (Frontend), .Net (Backend), PostgreSQL (DB)
+**Стек**:
+* Vue (Frontend), 
+* ASP.NET MVC (Backend), 
+* PostgreSQL (DB)
 
 **GitHub**: [[Repository](https://github.com/katushhiaa/Tournament-Platform-System)]
 
