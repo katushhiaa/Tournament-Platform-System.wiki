@@ -11,7 +11,7 @@
 
 ### [ADR-System Style Selection: Стратегічний вибір системної архітектури](https://github.com/katushhiaa/Tournament-Platform-System/blob/main/docs/ADR_System_Style.md)
 
-Назва: Вибір монолітної структури для стадії MVP
+Вибір монолітної структури для стадії MVP
 
 Контекст: Визначення макро-рівня розгортання системи та взаємодії між основними компонентами платформи.
 
@@ -22,7 +22,7 @@
 ---
 
 ### [SAD: Внутрішня архітектура та організація коду](https://github.com/katushhiaa/Tournament-Platform-System/blob/main/docs/SAD_Internal_View.md)
-Назва: Internal View — Реалізація Clean Architecture
+Internal View — Реалізація Clean Architecture
 
 Контекст: Детальний опис внутрішньої організації коду, розподіл відповідальності та правила взаємодії між шарами.
 
