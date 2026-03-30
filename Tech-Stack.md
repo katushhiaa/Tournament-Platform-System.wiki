@@ -1,7 +1,7 @@
 ## Технологічний стек (Tech Stack)
 
 ### 1. Серверна частина (Backend)
-* **Мова та версія:** C# (.NET 8 LTS)
+* **Мова та версія:** C# (.NET 9 LTS)
 * **Фреймворк:** ASP.NET Core MVC
 * **Документація API:** Swagger (Swashbuckle)
 
