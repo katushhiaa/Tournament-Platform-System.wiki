@@ -24,6 +24,9 @@ classDiagram
         +string Умови
     }
 
+    class Team {
+        +string Назва
+    }
     class Match {
         +integer Рівень
         +integer Порядковий_номер
@@ -37,7 +40,8 @@ classDiagram
     }
 
     User "1" -- "*" Tournament : Організовує
-    User "*" -- "*" Tournament : Бере участь (Учасник)
+    User "*" -- "*" Team : Знаходься в
+    Team "*" -- "1" Tournament : Бере участь (Учасник)
     Tournament "*" -- "1" TournamentTheme : має
     Tournament "1" -- "*" Match : Містить
 
@@ -65,6 +69,11 @@ classDiagram
 - Дата_і_час_закінчення_турніру: Запланований час завершення турніру.
 - Опис: Загальна текстова інформація про подію.
 - Умови: Технічні правила, вимоги до гравців або регламент.
+
+3. Team
+
+- Назва: Назва команди
+
 
 3. Match
 
