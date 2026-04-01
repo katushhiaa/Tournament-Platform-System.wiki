@@ -102,7 +102,7 @@ erDiagram
         "UK: (tournament_id, level, order_number)"
     }
 ```
-```markdown
+
 # Tournament Platform - Design Documentation
 
 ## Architecture Decisions
@@ -166,7 +166,7 @@ Match (cannot delete)
 
 User-Team (cannot delete)
 └── Keep permanent history
-```
+
 
 ---
 
