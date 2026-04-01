@@ -144,7 +144,7 @@ erDiagram
 
 ## Delete Cascade Behavior
 
-```
+
 User (soft delete)
 ├── Set organizer_id = NULL in tournaments
 ├── Hard-delete user_details (GDPR)
