@@ -41,12 +41,12 @@ classDiagram
 
     User "1" -- "*" Tournament : Організовує
     User "*" -- "*" Team : Знаходься в
-    Team "*" -- "1" Tournament : Бере участь (Учасник)
+    Team "*" -- "1" Tournament : Бере участь 
     Tournament "*" -- "1" TournamentTheme : має
     Tournament "1" -- "*" Match : Містить
 
-    Match "*" -- "1" Team : Гравець А
-    Match "*" -- "1" Team : Гравець Б
+    Match "*" -- "1" Team : Команда А
+    Match "*" -- "1" Team : Команда Б
     Match "*" -- "1" Team : Переможець
 
     User "1" -- "1" UserDetails : Володіє
