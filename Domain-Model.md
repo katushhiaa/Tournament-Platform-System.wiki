@@ -45,9 +45,9 @@ classDiagram
     Tournament "*" -- "1" TournamentTheme : має
     Tournament "1" -- "*" Match : Містить
 
-    Match "*" -- "1" User : Гравець А
-    Match "*" -- "1" User : Гравець Б
-    Match "*" -- "1" User : Переможець
+    Match "*" -- "1" Team : Гравець А
+    Match "*" -- "1" Team : Гравець Б
+    Match "*" -- "1" Team : Переможець
 
     User "1" -- "1" UserDetails : Володіє
 ```
