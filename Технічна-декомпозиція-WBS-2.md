@@ -1,14 +1,5 @@
 WBS 2: Декомпозиція Епіків на Підзадачі
 
-## Контекст проєкту
-- **Backend:** .NET / ASP.NET Core
-- **Frontend:** Vue 3 + TypeScript (Vite)
-- **Database:** PostgreSQL
-- **Структура:** Монорепозиторій (client, server, shared, deploy)
-- **Команда:** 5 розробників (PM, Backend, DB Engineer, Frontend, QA)
-- **Архітектура:** API-first (.NET backend) + Frontend консюмери
-
----
 
 # Епік 1: Створення та налаштування турніру
 
