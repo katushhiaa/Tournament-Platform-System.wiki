@@ -57,6 +57,7 @@ erDiagram
         string name
         int organizer_id FK "nullable after user delete"
         int theme_id FK
+        int max_teams
         timestamp start_date
         timestamp registration_deadline
         timestamp end_date
