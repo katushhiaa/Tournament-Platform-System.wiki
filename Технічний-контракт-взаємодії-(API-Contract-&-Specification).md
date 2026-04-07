@@ -8,7 +8,7 @@
 
 Нижче наведено перелік ключових специфікацій, що складають цілісний технічний контракт прикладного програмного інтерфейсу:
 
-* [Специфікація форматів обміну даними (Data Contracts)]()
+* [Специфікація форматів обміну даними (Data Contracts)](https://docs.google.com/document/d/1hkOu1FcYWVK11chMA2Qf2de28-hVcWn52H-3_zncYMg/edit?usp=sharing)
 Документ, що описує строгі схеми даних (JSON Schemas), типи полів, правила валідації та обмеження для всіх вхідних і вихідних інформаційних пакетів.
 
 * [Специфікація маршрутизації API](https://docs.google.com/document/d/1sQPe1FfNCpJAPH9h1W3KiGgzaUHr-uft0ATo9VLnve8/edit?usp=sharing)
