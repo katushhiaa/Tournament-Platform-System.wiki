@@ -1,8 +1,9 @@
 
 ## Data Dictionary - Tournament Platform System
 
-Посилання на ER-діаграму https://github.com/katushhiaa/Tournament-Platform-System/wiki/ER%E2%80%90Diagram-and-Domain-Model-&-Schema-Specification
-Посилання на DDL https://github.com/katushhiaa/Tournament-Platform-System/blob/main/db/init_db.sql
+####Посилання на ER-діаграму https://github.com/katushhiaa/Tournament-Platform-System/wiki/ER%E2%80%90Diagram-and-Domain-Model-&-Schema-Specification
+
+####Посилання на DDL https://github.com/katushhiaa/Tournament-Platform-System/blob/main/db/init_db.sql
 
 **Дата:** 2026-04-07  
 
