@@ -8,4 +8,4 @@
 
 Посилання на інтерактивну Діаграму Ганта:
 
-[Діаграма ганта](url)
+[Діаграма ганта](https://tournamentsystem.atlassian.net/jira/plans/1/scenarios/1/dependencies)
