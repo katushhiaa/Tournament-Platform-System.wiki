@@ -1,6 +1,8 @@
 
 ## Data Dictionary - Tournament Platform System
 
+Посилання на ER-діаграму https://github.com/katushhiaa/Tournament-Platform-System/wiki/ER%E2%80%90Diagram-and-Domain-Model-&-Schema-Specification
+
 **Дата:** 2026-04-07  
 
 ---
