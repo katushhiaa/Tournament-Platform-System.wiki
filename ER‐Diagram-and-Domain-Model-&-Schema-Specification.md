@@ -1,5 +1,5 @@
 ```mermaid
-erDiagram
+
     erDiagram
     ACCOUNT_STATE ||--o{ USER : has
     USER ||--o{ TOURNAMENT : organizes
