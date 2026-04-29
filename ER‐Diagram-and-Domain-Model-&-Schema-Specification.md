@@ -28,7 +28,6 @@
         uuid account_state_id FK
         timestamp created_at
         timestamp updated_at
-        timestamp deleted_at "nullable"
     }
 
     USER_DETAILS {
