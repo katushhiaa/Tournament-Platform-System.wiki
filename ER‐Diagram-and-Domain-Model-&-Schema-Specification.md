@@ -1,108 +1,138 @@
 ```mermaid
 
     erDiagram
-    ACCOUNT_STATE ||--o{ USER : has
-    USER ||--o{ TOURNAMENT : organizes
-    USER ||--o{ USER_TEAM : "participates in"
-    USER ||--|| USER_DETAILS : has
-    USER ||--o{ USER_PHONE : has
-    TOURNAMENT ||--|| TOURNAMENT_THEME : "belongs to"
-    TOURNAMENT ||--o{ TEAM : contains
-    TOURNAMENT ||--o{ MATCH : generates
-    TEAM ||--o{ MATCH : "plays as Team A"
-    TEAM ||--o{ MATCH : "plays as Team B"
-    TEAM ||--o{ MATCH : "wins"
-
     ACCOUNT_STATE {
-        uuid id PK
-        string name UK
-        string description
-        boolean is_active
+        UUID id PK
+        VARCHAR name
+        VARCHAR description
+        BOOLEAN is_active
+        TIMESTAMP created_at
     }
 
     USER {
-        uuid id PK
-        string full_name
-        string password_hash
-        boolean is_organizer
-        uuid account_state_id FK
-        timestamp created_at
-        timestamp updated_at
+        UUID id PK
+        VARCHAR full_name
+        VARCHAR password_hash
+        BOOLEAN is_organizer
+        UUID account_state_id FK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        TIMESTAMP deleted_at
+    }
+
+    REFRESH_TOKEN {
+        UUID id PK
+        UUID user_id FK
+        VARCHAR token
+        VARCHAR jwt_id
+        TIMESTAMP created_at
+        TIMESTAMP expires_at
+        BOOLEAN is_used
+        BOOLEAN is_revoked
     }
 
     USER_DETAILS {
-        uuid id PK
-        uuid user_id FK "unique"
-        string email
-        date date_of_birth
-        timestamp created_at
-        timestamp updated_at
+        UUID id PK
+        UUID user_id FK
+        VARCHAR email
+        DATE date_of_birth
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+        BOOLEAN preferences_setup_completed
     }
 
     USER_PHONE {
-        uuid id PK
-        uuid user_id FK
-        string phone_number
-        timestamp created_at
-        timestamp deleted_at "nullable, hard-delete on user soft-delete"
+        UUID id PK
+        UUID user_id FK
+        VARCHAR phone_number
+        TIMESTAMP created_at
+        TIMESTAMP deleted_at
     }
 
     TOURNAMENT_THEME {
-        uuid id PK
-        string name UK
+        UUID id PK
+        VARCHAR name
+        TEXT image_url
+        TIMESTAMP created_at
+    }
+
+    USER_TOURNAMENT_THEME_PREFERENCE {
+        UUID id PK
+        UUID user_id FK
+        UUID theme_id FK
+        TIMESTAMP created_at
     }
 
     TOURNAMENT {
-        uuid id PK
-        string name
-        uuid organizer_id FK "nullable after user delete"
-        uuid theme_id FK
-        int max_teams
-        string background_img "URL to background image"
-        timestamp start_date
-        timestamp registration_deadline
-        timestamp end_date
-        string description
-        string conditions
-        string status "REGISTRATION_OPEN, REGISTRATION_CLOSED, IN_PROGRESS, COMPLETED"
-        timestamp created_at
-        timestamp updated_at
+        UUID id PK
+        VARCHAR name
+        UUID organizer_id FK
+        UUID theme_id FK
+        INTEGER max_teams
+        TEXT background_img
+        TIMESTAMP start_date
+        TIMESTAMP registration_deadline
+        TIMESTAMP end_date
+        TEXT description
+        TEXT conditions
+        INTEGER status
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
     }
 
     TEAM {
-        uuid id PK
-        string name
-        uuid tournament_id FK "ON DELETE CASCADE"
-        boolean is_disqualified "default: false"
-        timestamp created_at
-        timestamp updated_at
-        "UK: (name, tournament_id)"
+        UUID id PK
+        VARCHAR name
+        UUID tournament_id FK
+        BOOLEAN is_disqualified
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
     }
 
     USER_TEAM {
-        uuid id PK
-        uuid user_id FK
-        uuid team_id FK
-        timestamp created_at
-        "UK: (user_id, team_id), immutable membership, cascade hard-delete with team"
+        UUID id PK
+        UUID user_id FK
+        UUID team_id FK
+        TIMESTAMP created_at
     }
 
     MATCH {
-        uuid id PK
-        uuid tournament_id FK
-        uuid team_a_id FK
-        uuid team_b_id FK "nullable"
-        uuid winner_id FK "nullable, one of team_a_id or team_b_id"
-        int level "0=finals, -1=3rd place, 1,2,3...=earlier rounds"
-        int order_number "position in level"
-        timestamp start_date
-        int team_a_score "default: 0"
-        int team_b_score "default: 0"
-        boolean is_valid "default: true, immutable"
-        timestamp created_at
-        timestamp updated_at
-        "UK: (tournament_id, level, order_number)"
+        UUID id PK
+        UUID tournament_id FK
+        UUID team_a_id FK
+        UUID team_b_id FK
+        UUID winner_id FK
+        INTEGER level
+        INTEGER order_number
+        TIMESTAMP start_date
+        INTEGER team_a_score
+        INTEGER team_b_score
+        BOOLEAN is_valid
+        BOOLEAN IsBye
+        TEXT Status
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
     }
+
+    ACCOUNT_STATE ||--o{ USER : has
+    USER ||--o| USER_DETAILS : profile
+    USER ||--o{ USER_PHONE : phones
+    USER ||--o{ REFRESH_TOKEN : tokens
+
+    USER ||--o{ USER_TOURNAMENT_THEME_PREFERENCE : prefers
+    TOURNAMENT_THEME ||--o{ USER_TOURNAMENT_THEME_PREFERENCE : preferred
+
+    TOURNAMENT_THEME ||--o{ TOURNAMENT : theme
+    USER o|--o{ TOURNAMENT : organizes
+
+    TOURNAMENT ||--o{ TEAM : has
+    USER ||--o{ USER_TEAM : member
+    TEAM ||--o{ USER_TEAM : roster
+
+    TOURNAMENT ||--o{ MATCH : has
+    TEAM ||--o{ MATCH : team_a
+    TEAM o|--o{ MATCH : team_b
+    TEAM o|--o{ MATCH : winner
 ```
 
 # Tournament Platform - Design Documentation
