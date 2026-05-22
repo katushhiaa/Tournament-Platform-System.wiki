@@ -135,26 +135,27 @@
     TEAM o|--o{ MATCH : winner
 ```
 
-# Tournament Platform - Design Documentation
-
 ## Architecture Decisions
 
 | Decision | Rationale | Implementation |
 |----------|-----------|-----------------|
 | **Account State as Table** | Lookup table pattern (like TournamentTheme) for flexibility and normalization | `account_state` table with foreign key in `user` |
-| **User Soft Delete** | Audit trail + GDPR compliance (clean PII) | `deleted_at` timestamp, hard-delete UserDetails & UserPhone |
-| **Team Tournament-Scoped** | Teams exist only within tournaments, prevents cross-tournament confusion | Foreign key `tournament_id` in `team`, cascades on tournament delete |
-| **Match Immutability** | Historical record preservation, prevent accidental data loss | `is_valid` BOOLEAN, triggers prevent deletion, only mark invalid |
-| **Team Immutability** | Historical record, prevents orphaning matches | `is_disqualified` BOOLEAN, triggers prevent deletion |
+| **User Soft Delete** | Audit trail + GDPR compliance (clean PII) | `deleted_at` timestamp, hard-delete `user_details` & `user_phone` on soft delete |
+| **Refresh Tokens as Table** | Persist token lifecycle, revocation, and rotation | `refresh_token` table with FK to `user` |
+| **User Theme Preferences** | Personalization and recommendations | `user_tournament_theme_preference` with unique `(user_id, theme_id)` |
+| **Team Tournament-Scoped** | Teams exist only within tournaments, prevents cross-tournament confusion | Foreign key `tournament_id` in `team`, cascades on tournament delete (blocked if `user_team` exists) |
+| **Match Immutability** | Historical record preservation, prevent accidental data loss | `is_valid` BOOLEAN, trigger prevents deletion, only mark invalid |
+| **Team Deletion Guard** | Preserve bracket integrity in active/completed tournaments | Trigger blocks deletes when tournament status is `IN_PROGRESS` or `COMPLETED` |
 | **Winner Manual Set** | Server-level control over tie handling and override logic | `winner_id` nullable FK, validation: `winner_id IN (team_a_id, team_b_id)` |
 | **Match Level & Order** | Single elimination bracket representation | Level: 0=final, -1=3rd place, 1,2,3...=earlier rounds; Order: position in level |
+| **Match BYE & Status Fields** | Explicit support for BYE logic and status display | `match.IsBye` and `match.Status` (nullable) |
 | **User-Phone Multiple** | Support multiple phone numbers per user | Separate `user_phone` table with cascade hard-delete |
-| **User-Details Optional** | Allow delayed profile completion | Nullable fields, can be NULL in `user_details` |
-| **Status Enum** | Tournament lifecycle tracking | `tournament_status` ENUM type with 4 states |
+| **User-Details Optional Row** | Allow delayed profile completion | `user_details` row can be created later; fields required when present |
+| **Status Enum** | Tournament lifecycle tracking | `tournament.status` mapped from enum (stored as int); `match.Status` is free-form text |
 | **Immutable Membership** | Historical record of team participation | User cannot leave team, relationship persists post-tournament |
 | **Password Hash Field** | Security best practice | `password_hash` VARCHAR instead of plain `password` |
-| **Audit Trails** | Track creation/modification | `created_at`, `updated_at` on User, Tournament, and related entities |
-| **Unique Constraints** | Data integrity | Team name unique per tournament, Match position unique per tournament, User email unique |
+| **Audit Trails** | Track creation/modification | `created_at`, `updated_at` on User, Tournament, Team, Match, and related entities |
+| **Unique Constraints** | Data integrity | Team name unique per tournament, Match position unique per tournament, User email unique, `(user_id, theme_id)` unique |
 | **Strategic Indexes** | Query performance optimization | Indexes on FKs, status, dates, and common filter fields only |
 
 ---
@@ -163,42 +164,51 @@
 
 | Field | Nullable | Reason |
 |-------|----------|--------|
-| `user_details` | ✅ YES | Users can complete profile later |
-| `user_phone` | ✅ YES | Phone is optional (emails only acceptable) |
-| `user.organizer_id` (in tournament) | ✅ YES | Soft delete sets to NULL (soft orphan) |
-| `match.winner_id` | ✅ YES | Ties handled server-level, winner set manually |
-| `tournament.registration_deadline` | ❌ NO | Defaults to `start_date` if not provided |
+| `user_details` (row) | ✅ YES | Users can complete profile later |
+| `user_phone` (row) | ✅ YES | Phone is optional (email-only allowed) |
+| `tournament.organizer_id` | ✅ YES | Soft delete sets to NULL (soft orphan) |
+| `match.team_b_id` | ✅ YES | BYE or pending opponent |
+| `match.winner_id` | ✅ YES | Winner set after completion |
 | `match.start_date` | ✅ YES | Can be scheduled later |
+| `match.IsBye` | ✅ YES | Only set for BYE matches |
+| `match.Status` | ✅ YES | Optional textual status |
 | `user.deleted_at` | ✅ YES | NULL if active, timestamp if soft-deleted |
 | `user_phone.deleted_at` | ✅ YES | NULL if active, timestamp if soft-deleted |
+| `tournament.background_img` | ✅ YES | Optional visual asset |
+| `tournament.description` | ✅ YES | Optional text |
+| `tournament.conditions` | ✅ YES | Optional text |
 
 ---
 
 ## Delete Cascade Behavior
 
-
 User (soft delete)
-├── Set organizer_id = NULL in tournaments
-├── Hard-delete user_details (GDPR)
-├── Hard-delete user_phone (GDPR)
-└── Keep user_team (historical)
+├── Set `deleted_at`
+├── Hard-delete `user_details` (GDPR)
+├── Hard-delete `user_phone` (GDPR)
+└── Keep `user_team` and `refresh_token` history
+
+User (hard delete, if used)
+├── Cascade delete `refresh_token`
+├── Cascade delete `user_tournament_theme_preference`
+└── Blocked if `user_team` exists (RESTRICT)
 
 Tournament (delete)
-├── Cascade delete teams
 ├── Cascade delete matches
-└── Keep user_team history
+├── Cascade delete teams (blocked if `user_team` exists)
+└── Keep `user_team` history
 
-Team (cannot delete)
-├── Mark is_disqualified = true instead
-└── Keep matches & user_team history
+Team (delete)
+├── Blocked in active/completed tournaments (trigger)
+├── Blocked if `user_team` exists (RESTRICT)
+└── Mark `is_disqualified = true` instead
 
-Match (cannot delete)
-├── Mark is_valid = false instead
-└── Keep score history
+Match (delete)
+├── Prevented by trigger
+└── Mark `is_valid = false` instead
 
-User-Team (cannot delete)
-└── Keep permanent history
-
+User-Team (delete)
+└── Prevented (immutability trigger)
 
 ---
 
@@ -206,14 +216,18 @@ User-Team (cannot delete)
 
 | Constraint | Type | Enforced Where |
 |-----------|------|-----------------|
-| `registration_deadline <= start_date` | CHECK | Database + Application |
+| `registration_deadline <= start_date` | CHECK | Database |
 | `end_date >= start_date` | CHECK | Database |
 | `team_a_id != team_b_id` | CHECK | Database |
 | `winner_id IN (team_a_id, team_b_id)` | CHECK | Database |
 | `(name, tournament_id)` unique in team | UNIQUE | Database |
 | `(user_id, team_id)` unique in user_team | UNIQUE | Database |
+| `(user_id, theme_id)` unique in user_tournament_theme_preference | UNIQUE | Database |
 | `(tournament_id, level, order_number)` unique in match | UNIQUE | Database |
-| Team/Match deletion prevention | TRIGGER | Database |
+| `user_details.email` unique | UNIQUE | Database |
+| `tournament_theme.name` unique | UNIQUE | Database |
+| `account_state.name` unique | UNIQUE | Database |
+| Team/Match/User-Team deletion prevention | TRIGGER | Database |
 | User soft delete cascades | TRIGGER | Database |
 | Password strength, score logic, tie handling | Application | Server |
 
@@ -231,6 +245,9 @@ CREATE INDEX idx_match_tournament_id ON match(tournament_id);
 CREATE INDEX idx_match_team_a_id ON match(team_a_id);
 CREATE INDEX idx_match_team_b_id ON match(team_b_id);
 CREATE INDEX idx_match_winner_id ON match(winner_id);
+CREATE INDEX idx_refresh_token_user_id ON refresh_token(user_id);
+CREATE INDEX idx_user_theme_pref_user_id ON user_tournament_theme_preference(user_id);
+CREATE INDEX idx_user_theme_pref_theme_id ON user_tournament_theme_preference(theme_id);
 ```
 
 ### Common Filters
@@ -248,6 +265,7 @@ CREATE INDEX idx_user_details_email ON user_details(email);
 CREATE INDEX idx_user_phone_phone_number ON user_phone(phone_number);
 ```
 
+---
 
 ## Key Design Patterns Used
 
@@ -256,6 +274,8 @@ CREATE INDEX idx_user_phone_phone_number ON user_phone(phone_number);
 3. **Immutability Pattern** → Teams, Matches (mark invalid/disqualified instead of delete)
 4. **Junction Table Pattern** → User-Team (many-to-many)
 5. **Scoped Entity Pattern** → Team (scoped to tournament)
-6. **Cascade Delete Pattern** → Tournament → Teams → Matches
+6. **Cascade Delete Pattern** → Tournament → Matches (Teams when allowed)
 7. **Audit Trail Pattern** → created_at, updated_at timestamps
-8. **GDPR Compliance Pattern** → Hard-delete PII on user soft-delete
+8. **Token Persistence Pattern** → Refresh tokens stored and revocable
+9. **GDPR Compliance Pattern** → Hard-delete PII on user soft-delete
+
