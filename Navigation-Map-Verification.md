@@ -6,37 +6,26 @@
 
 ## Таблиця маршрутів
 ### Публічні маршрути
-<html>
-<body>
-<!--StartFragment-->
-Маршрут | Компонент | Призначення
--- | -- | --
-/ | HomePage | Головна сторінка
-/login | LoginPage | Сторінка входу
-/register | RegisterPage | Реєстрація
-/tournaments | BrowseTournamentsPage | Перегляд турнірів
-/tournaments/:id | TournamentPage | Деталі турніру
-/:pathMatch(.*) | NotFoundPage | Сторінка 404
 
-<!--EndFragment-->
-</body>
-</html>
+| Маршрут | Компонент | Призначення |
+|---|---|---|
+| `/` | `HomePage` | Головна сторінка |
+| `/login` | `LoginPage` | Сторінка входу |
+| `/register` | `RegisterPage` | Реєстрація |
+| `/tournaments` | `BrowseTournamentsPage` | Перегляд турнірів |
+| `/tournaments/:id` | `TournamentPage` | Деталі турніру |
+| `/:pathMatch(.*)` | `NotFoundPage` | Сторінка 404 |
 
 ### Захищені маршрути
-<html>
-<body>
-<!--StartFragment-->
-Маршрут | Роль | Компонент
--- | -- | --
-/dashboard | будь-яка | DashboardPage
-/onboarding/sport-selection | будь-яка | SportSelectionPage
-/tournaments/create | organizer | CreateTournamentPage
-/tournaments/:id/edit | organizer | EditTournamentPage
-/tournaments/:id/join | player | JoinTournamentPage
 
-<!--EndFragment-->
-</body>
-</html>
+| Маршрут | Роль | Компонент |
+|---|---|---|
+| `/dashboard` | будь-яка | `DashboardPage` |
+| `/onboarding/sport-selection` | будь-яка | `SportSelectionPage` |
+| `/tournaments/create` | organizer | `CreateTournamentPage` |
+| `/tournaments/:id/edit` | organizer | `EditTournamentPage` |
+| `/tournaments/:id/join` | player | `JoinTournamentPage` |
+
 
 
 ### Перевірені сценарії
