@@ -2,7 +2,8 @@
 Документ підтверджує, що всі навігаційні маршрути додатку є робочими, не містять тупикових посилань та коректно обробляють граничні випадки. Перевірка проводилась вручну під час аудиту інтерфейсу.
 
 # Схема навігації
-<img width="800" height="679" alt="image" src="https://github.com/user-attachments/assets/fbdb9408-f122-41fc-8e02-dc786cfa10fe" />
+<img width="622" height="641" alt="image" src="https://github.com/user-attachments/assets/31aab663-ad27-4f35-a78b-c1f82f02173e" />
+
 
 ## Таблиця маршрутів
 ### Публічні маршрути
@@ -12,20 +13,21 @@
 | `/` | `HomePage` | Головна сторінка |
 | `/login` | `LoginPage` | Сторінка входу |
 | `/register` | `RegisterPage` | Реєстрація |
-| `/tournaments` | `BrowseTournamentsPage` | Перегляд турнірів |
-| `/tournaments/:id` | `TournamentPage` | Деталі турніру |
-| `/:pathMatch(.*)` | `NotFoundPage` | Сторінка 404 |
+| `/tournaments` | `TournamentsPage` | Перегляд турнірів |
+| `/tournaments/:id` | `ViewTournament` | Деталі турніру |
+| `/join/:id` | `JoinTournamentPage` | Участь у турнірі |
+| `/:pathMatch(.*)*` | `NotFoundPage` | Сторінка 404 |
 
 ### Захищені маршрути
 
-| Маршрут | Роль | Компонент |
-|---|---|---|
-| `/dashboard` | будь-яка | `DashboardPage` |
-| `/onboarding/sport-selection` | будь-яка | `SportSelectionPage` |
-| `/tournaments/create` | organizer | `CreateTournamentPage` |
-| `/tournaments/:id/edit` | organizer | `EditTournamentPage` |
-| `/tournaments/:id/join` | player | `JoinTournamentPage` |
-
+| Маршрут | Роль | Компонент | Призначення |
+|---|---|---|---|
+| `/organizer/dashboard` | organizer | `OrganizerDashboardPage` | Кабінет організатора |
+| `/player/dashboard` | player | `PlayerDashboardPage` | Кабінет гравця |
+| `/tournaments/create` | organizer | `CreateTournamentPage` | Створення турніру |
+| `/tournaments/:id/edit` | organizer | `EditTournamentPage` | Редагування турніру |
+| `/my-tournaments` | будь-яка | `MyTournamentsPage` | Мої турніри |
+| `/onboarding/sports` | будь-яка | `SportSelectionPage` | Вибір виду спорту |
 
 
 ### Перевірені сценарії
