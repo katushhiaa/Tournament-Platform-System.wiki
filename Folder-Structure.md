@@ -3,23 +3,41 @@
 Клієнтська частина знаходиться в директорії `client/src/`.
 
 ### Загальна схема
+
 client/src/
+
 ├── api/
+
 ├── assets/
+
 │   └── icons/
+
 ├── components/
+
 │   ├── dashboard/
+
 │   ├── forms/
+
 │   ├── modals/
+
 │   ├── tournament/
+
 │   └── ui/
+
 ├── hooks/
+
 ├── router/
+
 ├── services/
+
 ├── stores/
+
 ├── types/
+
 ├── utils/
+
 └── views/
+
 ### Опис директорій
 
 **api/** — конфігурація Axios. Містить `axiosInstance.ts` з налаштуванням базового URL, інтерцепторів токена та обробки помилок.
