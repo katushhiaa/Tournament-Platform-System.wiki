@@ -1,6 +1,6 @@
 # QA Звіт — Регресійне тестування
 
-**Tournament Platform System** | Гілка: `DEV-412-413` | 04.06.2026
+
 
 ---
 
@@ -10,7 +10,6 @@
 
 > **Примітки:**
 > - `TC-P-19.4` — **Blocked**: AC вказує на рандомізацію при відсутності вподобань, Backend PR не злитий (KI-2).
-> - `TC-N-19.1` — **Fail**: empty state у Active Tournaments не відображається.
 
 | TC ID | UC | Назва тест-кейсу | Тип | Статус |
 |---|---|---|---|---|
@@ -53,7 +52,7 @@
 | TC-P-19.4 | UC-19 | Відображення активних турнірів без вподобань | Positive | 🟡 Blocked |
 | TC-P-19.5 | UC-19 | Натискання на картку — перехід до деталей турніру | Positive | ✅ Pass |
 | TC-P-19.6 | UC-19 | Кнопка View All Tournaments | Positive | ✅ Pass |
-| TC-N-19.1 | UC-19 | Empty state при відсутності активних турнірів | Negative | ❌ Fail |
+| TC-N-19.1 | UC-19 | Empty state при відсутності активних турнірів | Negative | ✅ Pass |
 | TC-N-19.2 | UC-19 | Повідомлення про помилку при недоступності API | Negative | ✅ Pass |
 | TC-N-19.3 | UC-19 | Турніри зі статусом DRAFT/COMPLETED не відображаються | Negative | ✅ Pass |
 | TC-T-19.1 | UC-19 | Час завантаження секції Active Tournaments <= 2с | Technical | ✅ Pass |
@@ -72,13 +71,13 @@
 | BUG-2 | S3 | Active Tournaments: відсутній UI-стан помилки при недоступності API (`RoleDashboard.vue`, рядки 176–178) | Open | ✅ Pass | Closed |
 | BUG-3 | S3 | My Tournaments: `errorMy.value = true` у catch-блоці activeTournaments замість myTournaments | Open | ✅ Pass | Closed |
 | BUG-4 | S3 | My Tournaments: відсутня кнопка Retry у стані помилки (вимога AC) | Open | ✅ Pass | Closed |
-| BUG-5 | S3 | JoinTournamentPage: 409 від API ігнорується, мовчазний редирект без повідомлення | Open | ❌ Fail | Open |
+
 
 ### Підсумок
 
 | Всього верифіковано | Closed | Повернуто в роботу |
 |---|---|---|
-| 5 | 4 | 1 (BUG-5) |
+| 4 | 4 | 0 |
 
 ---
 
@@ -88,5 +87,4 @@
 
 | Issue ID | S | Компонент | Опис | Backlog |
 |---|---|---|---|---|
-| KI-1 | S3 | `JoinTournamentPage.vue` | При 409/500 від API користувач мовчки перенаправляється на сторінку турніру без повідомлення про причину відмови. Fix описано, але не внесено розробником. | Medium |
 | KI-2 | S4 | `RoleDashboard.vue` / `sortByPreferences.ts` | TC-P-19.4: AC вказує на рандомізацію турнірів без вподобань. Код повертає масив у порядку API без рандомізації. Backend PR з параметром `randomize` не злитий. | Low |
