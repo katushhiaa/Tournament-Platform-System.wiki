@@ -87,6 +87,9 @@
 
 <img width="784" height="1538" alt="image" src="https://github.com/user-attachments/assets/9fe3d0bc-b818-4b1a-91b1-aac9786c1749" />
 
+<img width="1588" height="1818" alt="localhost_5173_ (10)" src="https://github.com/user-attachments/assets/ea973f57-fa41-46b1-946f-2b42f2fc80e7" />
+
+
 Відповідність: сторінка турніру містить хедер з обкладинкою, назвою, статусом та форматом турніру, детальну інформацію (тип спорту, дати, кількість учасників), кнопку подачі заявки та вкладки навігації (Overview, Participants, Player grid, Other events). Секції Overview і Conditions відображають динамічні дані з API.
 
 ---
