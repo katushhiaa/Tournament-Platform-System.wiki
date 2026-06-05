@@ -29,7 +29,7 @@
 
 **Реалізація**
 
-<img width="1176" height="1029" alt="image" src="https://github.com/user-attachments/assets/2b85c920-412f-4cd9-b8a5-e9c8833362d4" />
+<img  alt="image" src="https://github.com/user-attachments/assets/2b85c920-412f-4cd9-b8a5-e9c8833362d4" />
 
 Відповідність: форма входу повністю відповідає макету — картка з розмитим фоном, поля Email і Password з іконками, чекбокс "Remember me", посилання "Forgot password?", помаранчева кнопка "Log In", роздільник і блок реєстрації, секція захисту даних. Валідація полів та стани помилок реалізовані відповідно до специфікації.
 
