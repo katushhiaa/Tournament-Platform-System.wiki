@@ -24,7 +24,8 @@
 
 **Figma**
 
-<img alt="image" src="https://github.com/user-attachments/assets/26a44227-f9d6-4f96-b265-d5447ae63778" />
+<img alt="image" src="https://github.com/user-attachments/assets/a7dcbeb3-312d-4fb9-b3d4-f4a4534db9b6" />
+
 
 **Реалізація**
 
