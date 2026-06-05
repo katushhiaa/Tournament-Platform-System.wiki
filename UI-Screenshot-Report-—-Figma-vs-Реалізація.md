@@ -38,11 +38,11 @@
 
 **Figma**
 
-<img width="2560" height="3714" alt="image" src="https://github.com/user-attachments/assets/7c0bf384-f527-43e2-8169-e205006deac7" />
+<img  alt="image" src="https://github.com/user-attachments/assets/7c0bf384-f527-43e2-8169-e205006deac7" />
 
 **Реалізація**
 
-<img width="924" height="1312" alt="image" src="https://github.com/user-attachments/assets/91411647-751a-45ac-b17a-3c194049e1b0" />
+<img alt="image" src="https://github.com/user-attachments/assets/91411647-751a-45ac-b17a-3c194049e1b0" />
 
 Відповідність: форма реєстрації відповідає макету — поля Name, Phone, Email, Date of birth, вибір ролі (Organizer / Player) через картки, поля Password і Confirm Password з індикатором надійності пароля. Реалізовано перевірку унікальності email в реальному часі з відповідним індикатором стану. Фоновий градієнт на скріншоті реалізації відображений не повністю через особливості інструменту знімку екрана — в браузері фон відповідає макету.
 
