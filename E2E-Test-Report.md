@@ -4,7 +4,7 @@
 **Date:** 2026-06-03  
 **Scope:** UC-01 through UC-18 (Authentication, Tournament CRUD, Bracket, Participation, Match Results, My Tournaments, Sport Selection)  
 **Environment:** localhost — Vue 3 frontend (port 5173), ASP.NET Core backend (port 5050), PostgreSQL  
-**Source:** `Test_Cases (2).docx` + `TC_UC18.docx` + code analysis (UC-01..UC-18)
+**Source:** `Test_Cases (2).docx` + code analysis (UC-01..UC-18)
 
 ---
 
@@ -89,7 +89,7 @@ Key failures:
 
 Key failures:
 - **UC-13 TC-P-13.2 Fail** — статус турніру не переходить в COMPLETED автоматично після фіналу (у тестованому спринті)
-- **UC-13 TC-N-13.4 Fail** — відсутня транзакція: три окремі `SaveChangesAsync()` без обгортки; часткове оновлення сітки можливе (**BUG-1**, виправлено у новій гілці)
+- **UC-13 TC-N-13.4 Fail** — відсутня транзакція: три окремі `SaveChangesAsync()` без обгортки; часткове оновлення сітки можливе (**BUG-025**, виправлено у новій гілці)
 
 ---
 
@@ -106,33 +106,60 @@ Key failures:
 Key failures:
 - **UC-14 TC-P-14.1 Fail** — Toast не відображався; кнопка не змінювалась на "Cancel" (неправильне поле порівняння). **Виправлено.**
 - **UC-14 TC-U-14.2 Fail** — через ту ж причину Toast перевірити не вдалось. **Виправлено.**
-- **UC-15 TC-N-15.4 Fail** — RoleDashboard: помилка API показувала empty state замість повідомлення (**BUG-5**). **Виправлено.**
-- **UC-16 TC-N-16.2 / 16.3 / 16.5 Fail** — `router.push()` поза `try/catch` → мовчазний редирект (**BUG-6**). **Виправлено.**
+- **UC-15 TC-N-15.4 Fail** — RoleDashboard: помилка API показувала empty state замість повідомлення (**BUG-040**). **Виправлено.**
+- **UC-16 TC-N-16.2 / 16.3 / 16.5 Fail** — `router.push()` поза `try/catch` → мовчазний редирект (**BUG-041**). **Виправлено.**
 
 ---
 
-## Bugs — Повний список
+## Bugs — Повний список (трекер проєкту)
+
+Повний перелік дефектів, зафіксованих у баг-трекері за весь цикл розробки (BUG-001 … BUG-041). Усі баги, виявлені під час тестування, заведені до офіційного трекера та виправлені (1 — `By Design`).
 
 | Bug ID | UC | Severity | Компонент / Файл | Опис | Статус |
 |--------|----|----------|-----------------|------|--------|
-| BUG-1 | UC-13 | Critical | TournamentService.cs | Три окремі `SaveChangesAsync()` без транзакції → часткове оновлення сітки | **Fixed** |
-| BUG-2 | UC-05 | High | CreateTournamentForm.vue / TournamentCreateDto.cs | Минула дата не валідується ні фронтом, ні бекендом | **Fixed** |
-| BUG-3 | UC-14 | High | ViewTournament.vue | Toast при join не відображався; кнопка не змінювалась на "Cancel" | **Fixed** |
-| BUG-4 | UC-06 | High | TournamentService.cs / ViewTournament.vue | `POST /start` з 1 учасником повертає 200 замість помилки | **Fixed** |
-| BUG-5 | UC-15 | Medium | RoleDashboard.vue | При серверній помилці показується порожній стан замість повідомлення | **Fixed** |
-| BUG-6 | UC-16 | High | JoinTournamentPage.vue | `router.push()` поза `try/catch` → беззумовний редирект | **Fixed** |
-| BUG-7 | UC-09 | Medium | TournamentController.cs | `TournamentClosedForChangesException` → HTTP 500 замість 409 | **Fixed** |
-| BUG-8 | UC-10 | Medium | EditTournamentForm.vue | Кнопка "Disqualify" завжди видима; бекенд повертає 409 замість 403 | **Fixed** |
-| BUG-9 | UC-05 | Low | TournamentCreateDto.cs | `maxParticipants` не має `[Required]` → дефолт 2 підставляється мовчки | **Fixed** |
-| BUG-10 | UC-07 | Medium | EditTournamentForm.vue / TournamentController.cs | Зменшення ліміту → хибне повідомлення "Tournament is already active" | **Fixed** |
-| BUG-11 | UC-06 | Low | ViewTournament.vue | Toast "Сітку успішно сформовано" відсутній після генерації | **Fixed** |
-| BUG-12 | UC-06 | Low | TournamentBracket.vue | Текст заглушки не відповідає AC | **Fixed** |
-| BUG-13 | UC-11 | Low | TournamentParticipants.vue | Порожній список без placeholder | **Fixed** |
-| BUG-14 | UC-11 | Low | ViewTournament.vue | При мережевій помилці немає кнопки Retry | **Fixed** |
-| BUG-15 | UC-10 | Low | EditTournamentForm.vue (CSS) | Кнопка "Disqualify" без `:hover` правила | **Fixed** |
-| BUG-16 | UC-10 | Low | EditTournamentForm.vue | Відсутній `isLoading` прапор під час дискваліфікації | **Fixed** |
-| BUG-17 | UC-08 | Low | EditTournamentPage.vue | Після збереження редирект на `/tournaments/:id` замість `/my-tournaments` | **Fixed** |
-| BUG-18 | UC-06 | Low | TournamentService.cs | Статус `REGISTRATION_CLOSED` не встановлюється автоматично | **Fixed** |
+| BUG-001 | UC-04 | S2 | Backend / Middleware | Неконсистентний формат помилок (validation errors) | **Fixed** |
+| BUG-002 | UC-01 | S2 | Frontend / Vue Router | Infinite redirect loop після реєстрації | **Fixed** |
+| BUG-003 | UC-02 | S3 | Frontend / Login | Дефолтна помилка "Server error" замість повідомлення про блокування після 5 невдалих спроб | **Fixed** |
+| BUG-004 | UC-02 | S2 | Backend / Auth API | Некоректний ключ ролі у JWT-токені | **Fixed** |
+| BUG-005 | UC-02 | S3 | Backend / Auth API | Чутливість до регістру в полі Email при авторизації | **Fixed** |
+| BUG-006 | UC-02 | S4 | Frontend / Login | Невідповідність тексту посилання для переходу на реєстрацію | **Fixed** |
+| BUG-007 | UC-02 | S3 | Frontend / Login | Відсутність параметра rememberMe у запиті на авторизацію | **Fixed** |
+| BUG-008 | UC-01 | S2 | Frontend / Register | Краш фронтенду (Token is missing) при успішній реєстрації (HTTP 201) | **Fixed** |
+| BUG-009 | UC-01 | S3 | Frontend / Registration | Конфліктні стани валідації та дублювання помилок при server-side відповіді | **Fixed** |
+| BUG-010 | UC-01 | S3 | Frontend / Registration | Фронтенд ігнорує текст помилки з server response (hardcoded message) | **Fixed** |
+| BUG-011 | UC-01 | S2 | Backend / Registration API | Неструктуровані помилки валідації полів (всі злиті в один рядок) | **Fixed** |
+| BUG-012 | UC-01 | S2 | Backend / Registration API | Відсутня серверна валідація fullName (XSS вразливість, Data Integrity) | **Fixed** |
+| BUG-013 | UC-01 | S2 | Backend / Registration API | Відсутня валідація довжини пароля (MaxLength) — ризик DoS | **Fixed** |
+| BUG-014 | UC-05 | S3 | Backend / Tournament API | Tournament format Single Elimination is not set on creation | **By Design** |
+| BUG-015 | UC-05 | S2 | Backend + Frontend / Tournament | Past start date is not blocked — турнір створюється з минулою датою | **Fixed** |
+| BUG-016 | UC-05 | S2 | Frontend / Tournament | "Add players" modal не з'являється після створення турніру (миттєвий редирект) | **Fixed** |
+| BUG-017 | UC-05 | S3 | Backend / Tournament API | maxParticipants is not required — missing field → 201 замість 400 | **Fixed** |
+| BUG-018 | UC-07 | S3 | Backend / Tournament API | maxParticipants дозволяє до 1024 — ліміт AC 128 обходиться через API | **Fixed** |
+| BUG-019 | UC-05 | S3 | Frontend / CreateTournamentForm | Валідація не блокує submit з title < 3 символів — HTTP 400 замість UI-помилки | **Fixed** |
+| BUG-020 | UC-06 | S2 | Backend / Tournament API | POST /tournaments/{id}/start не перевіряє статус — генерація при будь-якому статусі | **Fixed** |
+| BUG-021 | UC-06 | S2 | Frontend / TournamentHeader | Кнопка "Generate Player Grid" завжди видима незалежно від статусу | **Fixed** |
+| BUG-022 | UC-06 | S1 | Backend / Tournament API | Перевірка мін. кількості учасників закоментована — старт з 0 учасниками | **Fixed** |
+| BUG-023 | UC-06 | S3 | Frontend / ViewTournament | Відсутнє toast-повідомлення після успішної генерації bracket | **Fixed** |
+| BUG-024 | UC-07 | S2 | Frontend / EditTournamentForm | При зменшенні ліміту нижче зареєстрованих UI показує хибне повідомлення | **Fixed** |
+| BUG-025 | UC-13 | S1 | Backend / TournamentService.cs | Відсутня транзакція при просуванні переможця — три окремі SaveChangesAsync() | **Fixed** |
+| BUG-026 | UC-14 | S2 | Frontend / ViewTournament.vue | Toast після успішного приєднання до турніру не відображається | **Fixed** |
+| BUG-027 | UC-13 | S2 | Frontend / TournamentHeader.vue | Статус COMPLETED не відображається після завершення фіналу | **Fixed** |
+| BUG-028 | UC-11 | S4 | Frontend / TournamentParticipants.vue | Вкладка Participants без placeholder при порожньому списку | **Fixed** |
+| BUG-029 | UC-08 | S3 | Frontend / EditTournamentForm.vue | Форма зависає після введення від'ємного maxParticipants | **Fixed** |
+| BUG-030 | UC-11 | S4 | Frontend / ViewTournament.vue | При збої мережі відсутня кнопка "Retry" в секції учасників | **Fixed** |
+| BUG-031 | UC-09 | S2 | Backend / TournamentController.cs | POST /participants повертає HTTP 500 замість 409 при статусі ≠ REGISTRATION_OPEN | **Fixed** |
+| BUG-032 | UC-10 | S4 | Frontend / EditTournamentForm.vue | Відсутній loading state під час дискваліфікації учасника | **Fixed** |
+| BUG-033 | UC-10 | S4 | Frontend / EditTournamentForm.vue | Кнопка "Disqualify" без червоного hover state (CSS відсутній) | **Fixed** |
+| BUG-034 | UC-10 | S3 | Frontend / EditTournamentForm.vue | Кнопка "Disqualify" видима при будь-якому статусі — немає перевірки | **Fixed** |
+| BUG-035 | UC-02 | S2 | Frontend / Axios Interceptor | Interceptor перенаправляє на /login при 401 без спроби оновити токен | **Fixed** |
+| BUG-036 | UC-08 | S3 | Frontend / EditTournamentForm.vue | Відсутній success toast після збереження змін турніру | **Fixed** |
+| BUG-037 | UC-05 | S3 | Frontend / Vue Router | Перехід до /tournaments/{неіснуючий-id} → порожній темний екран | **Fixed** |
+| BUG-038 | UC-02 | S1 | Backend / AuthController.cs | /auth/refresh читає refresh token з HttpOnly cookie, яке ніколи не встановлюється | **Fixed** |
+| BUG-039 | UC-09 | S2 | Backend / TournamentService.cs | Неможливо повторно додати гравця після дискваліфікації | **Fixed** |
+| BUG-040 | UC-15 | S3 | Frontend / RoleDashboard.vue | Відсутній UI-стан помилки в секції "My Tournaments" на дашборді | **Fixed** |
+| BUG-041 | UC-16 | S2 | Frontend / JoinTournamentPage.vue | Відсутнє повідомлення про помилку при неможливості приєднатися | **Fixed** |
+
+**Підсумок трекера:** 41 баг — 40 Fixed, 1 By Design (BUG-014). За severity: S1 — 3, S2 — 19, S3 — 14, S4 — 5.
 
 ---
 
@@ -157,10 +184,10 @@ Full details: [Load-Test-Summary](Load-Test-Summary)
 
 | ID | Severity | Component | Summary | Status |
 |----|----------|-----------|---------|--------|
-| UX-1 | High | JoinTournamentPage | Silent redirect on join error (BUG-6) | **Fixed** |
+| UX-1 | High | JoinTournamentPage | Silent redirect on join error (BUG-041) | **Fixed** |
 | UX-2 | Medium | SportSelectionPage | Sport name not shown on card | **Fixed** |
 | UX-3 | Low | SportSelectionPage | Skip modal text differs from AC | **Fixed** |
-| UX-4 | Medium | RoleDashboard | No error state for My Tournaments (BUG-5) | **Fixed** |
+| UX-4 | Medium | RoleDashboard | No error state for My Tournaments (BUG-040) | **Fixed** |
 | UX-5 | Low | TournamentHeader | Cancel button hidden with no explanation | **Fixed** |
 
 ---
@@ -184,5 +211,5 @@ Full details: [Load-Test-Summary](Load-Test-Summary)
 ## Notes
 
 - UC-18 (Sport Selection onboarding) tested in scope: 3 Pass, 1 Blocked (UX-2, now fixed).
-- UC-13 TC-N-13.4 (BUG-1 atomicity) — fixed via IDbContextTransaction in `TournamentService.cs` lines 371–417.
-- All 18 bugs identified during testing have been resolved. Pass rate reflects the state at time of testing; post-fix re-verification confirms all critical paths green.
+- UC-13 TC-N-13.4 (BUG-025 atomicity) — fixed via IDbContextTransaction in `TournamentService.cs` lines 371–417.
+- Усі 41 баг із трекера (BUG-001…BUG-041) опрацьовано: 40 Fixed, 1 By Design (BUG-014). Pass rate відображає стан на момент тестування; повторна верифікація після фіксів підтверджує, що всі критичні шляхи зелені.
