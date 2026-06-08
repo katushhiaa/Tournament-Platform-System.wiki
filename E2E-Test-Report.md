@@ -159,7 +159,7 @@ Key failures:
 | BUG-040 | UC-15 | S3 | Frontend / RoleDashboard.vue | Відсутній UI-стан помилки в секції "My Tournaments" на дашборді | **Fixed** |
 | BUG-041 | UC-16 | S2 | Frontend / JoinTournamentPage.vue | Відсутнє повідомлення про помилку при неможливості приєднатися | **Fixed** |
 
-**Підсумок трекера:** 41 баг — 40 Fixed, 1 By Design (BUG-014). За severity: S1 — 3, S2 — 19, S3 — 14, S4 — 5.
+**Підсумок трекера:** 41 баг — 40 Fixed, 1 By Design (BUG-014). За severity: S1 — 3, S2 — 18, S3 — 15, S4 — 5.
 
 ---
 

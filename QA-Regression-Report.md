@@ -1,6 +1,6 @@
 # QA Звіт — Регресійне тестування
 
-
+**Tournament Platform System** | Гілка: `DEV-412-413` | 04.06.2026
 
 ---
 
@@ -8,8 +8,7 @@
 
 Повний перелік тест-кейсів, виконаних під час регресійного тестування. Охоплює UC-13 (Визначення переможця матчу) — UC-19 (Активні турніри з фільтрацією вподобань).
 
-> **Примітки:**
-> - `TC-P-19.4` — **Blocked**: AC вказує на рандомізацію при відсутності вподобань, Backend PR не злитий (KI-2).
+> **Примітка:** Усі тест-кейси UC-13–UC-19 — Pass. `TC-P-19.4` (рандомізація Active Tournaments без вподобань) виправлено у DEV-416 (Fisher-Yates shuffle) та підтверджено повторним тестуванням.
 
 | TC ID | UC | Назва тест-кейсу | Тип | Статус |
 |---|---|---|---|---|
@@ -49,7 +48,7 @@
 | TC-P-19.1 | UC-19 | Секція Active Tournaments на дашборді гравця | Positive | ✅ Pass |
 | TC-P-19.2 | UC-19 | Секція Active Tournaments на дашборді організатора | Positive | ✅ Pass |
 | TC-P-19.3 | UC-19 | Турніри фільтруються за вподобаннями | Positive | ✅ Pass |
-| TC-P-19.4 | UC-19 | Відображення активних турнірів без вподобань | Positive | 🟡 Blocked |
+| TC-P-19.4 | UC-19 | Відображення активних турнірів без вподобань | Positive | ✅ Pass |
 | TC-P-19.5 | UC-19 | Натискання на картку — перехід до деталей турніру | Positive | ✅ Pass |
 | TC-P-19.6 | UC-19 | Кнопка View All Tournaments | Positive | ✅ Pass |
 | TC-N-19.1 | UC-19 | Empty state при відсутності активних турнірів | Negative | ✅ Pass |
@@ -57,7 +56,7 @@
 | TC-N-19.3 | UC-19 | Турніри зі статусом DRAFT/COMPLETED не відображаються | Negative | ✅ Pass |
 | TC-T-19.1 | UC-19 | Час завантаження секції Active Tournaments <= 2с | Technical | ✅ Pass |
 
-**Підсумок:** 41 Pass · 1 Fail · 1 Blocked з 43 тест-кейсів
+**Підсумок:** 43 Pass з 43 тест-кейсів
 
 ---
 
@@ -67,24 +66,23 @@
 
 | Bug ID | S | Опис | Статус до | Retest | Статус після |
 |---|---|---|---|---|---|
-| BUG-1 | S3 | Active Tournaments: відсутній empty state (`RoleDashboard.vue`, рядки 28–40) | Open | ✅ Pass | Closed |
-| BUG-2 | S3 | Active Tournaments: відсутній UI-стан помилки при недоступності API (`RoleDashboard.vue`, рядки 176–178) | Open | ✅ Pass | Closed |
-| BUG-3 | S3 | My Tournaments: `errorMy.value = true` у catch-блоці activeTournaments замість myTournaments | Open | ✅ Pass | Closed |
-| BUG-4 | S3 | My Tournaments: відсутня кнопка Retry у стані помилки (вимога AC) | Open | ✅ Pass | Closed |
-
+| DEV-414 | S3 | Active Tournaments: відсутній empty state (`RoleDashboard.vue`, рядки 28–40) | Open | ✅ Pass | Closed |
+| DEV-415 | S3 | Active Tournaments: відсутній UI-стан помилки при недоступності API (`RoleDashboard.vue`, рядки 176–178) | Open | ✅ Pass | Closed |
+| DEV-412 | S3 | My Tournaments: `errorMy.value = true` у catch-блоці activeTournaments замість myTournaments | Open | ✅ Pass | Closed |
+| DEV-412 | S3 | My Tournaments: відсутня кнопка Retry у стані помилки (вимога AC) | Open | ✅ Pass | Closed |
 
 ### Підсумок
 
-| Всього верифіковано | Closed | Повернуто в роботу |
-|---|---|---|
-| 4 | 4 | 0 |
+| Всього верифіковано | Closed |
+|---|---|
+| 4 | 4 |
 
 ---
 
 ## 3. Known Issues List
 
-Перелік дефектів рівня S3–S4, які залишаються невиправленими. Не блокують основний функціонал. Перенесені у Future Backlog.
+На момент фіналізації відкритих Known Issues немає. Раніше зафіксований KI-2 виправлено та підтверджено повторним тестуванням.
 
-| Issue ID | S | Компонент | Опис | Backlog |
+| Issue ID | S | Компонент | Опис | Статус |
 |---|---|---|---|---|
-| KI-2 | S4 | `RoleDashboard.vue` / `sortByPreferences.ts` | TC-P-19.4: AC вказує на рандомізацію турнірів без вподобань. Код повертає масив у порядку API без рандомізації. Backend PR з параметром `randomize` не злитий. | Low |
+| KI-2 | S4 | `RoleDashboard.vue` / `sortByPreferences.ts` | TC-P-19.4: рандомізація турнірів без вподобань. Виправлено у DEV-416 (Fisher-Yates shuffle у `sortByPreferences.ts`), підтверджено повторним тестуванням. | ✅ Resolved |
