@@ -16,7 +16,7 @@
 |---|---|---|
 | DEV-98 — Як організатор, я хочу додати учасника | `AddPlayersModal.vue`, `TournamentParticipants.vue` | `ViewTournament.vue` |
 | DEV-99 — Як організатор, я хочу бачити список учасників | `TournamentParticipants.vue` | `ViewTournament.vue` |
-| DEV-99 — Як організатор, я хочу дискваліфікувати учасника | `TournamentParticipants.vue`, `ConfirmModal.vue` | `ViewTournament.vue` |
+| DEV-99 — Як організатор, я хочу дискваліфікувати учасника | `EditTournamentForm.vue`, `ConfirmModal.vue` | `EditTournamentPage.vue` |
 
 ### Автоматична генерація сітки
 
