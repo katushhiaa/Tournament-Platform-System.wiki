@@ -46,4 +46,4 @@
 | DEV-120 — Як гравець, я хочу отримати підтвердження приєднання | `JoinTournamentPage.vue`, `AppToast.vue` | `/join/:id` |
 | DEV-121 — Як гравець, я хочу бачити повідомлення про помилку | `TournamentError.vue`, `AppToast.vue` | `ViewTournament.vue` |
 | DEV-115 — Як користувач, я хочу бачити секцію My tournaments | `RoleDashboard.vue`, `TournamentCard.vue` | `OrganizerDashboardPage.vue`, `PlayerDashboardPage.vue` |
-| DEV-129 — Як гравець, я хочу скасувати заявку | `TournamentParticipants.vue`, `ConfirmModal.vue` | `ViewTournament.vue` |
+| DEV-129 — Як гравець, я хочу скасувати заявку | `TournamentHeader.vue`, `ConfirmModal.vue` | `ViewTournament.vue` |
