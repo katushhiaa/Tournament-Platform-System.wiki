@@ -3,13 +3,13 @@
 <!--StartFragment--><html><head></head><body>
 <h2>Загальний опис</h2>
 <p>Клієнтська частина Tournament Platform побудована на <strong>Vue 3</strong> і використовує <strong>Pinia</strong> як бібліотеку глобального управління станом. Наразі в застосунку є один глобальний стор — <code>authStore</code> — який відповідає за стан автентифікації, ідентифікацію користувача та збереження сесії між перезавантаженнями сторінки.</p>
-<hr>
+
 <h2>authStore</h2>
 <p><strong>Файл:</strong> <code>client/src/stores/authStore.ts</code><br>
 <strong>Ідентифікатор стору:</strong> <code>auth</code></p>
 <h3>Призначення</h3>
 <p>Керує сесією автентифікованого користувача: зберігає токен доступу, рефреш-токен та профіль користувача у реактивному стані Pinia, а також дублює їх у <code>localStorage</code>, щоб сесія не скидалась після перезавантаження сторінки.</p>
-<hr>
+
 <h3>Стан (State)</h3>
 
 Поле | Тип | Опис
@@ -21,7 +21,7 @@ isLoading | boolean | true поки виконується запит на вх�
 error | string \| null | Повідомлення про помилку після невдалої спроби входу
 
 
-<hr>
+
 <h3>Дії (Actions)</h3>
 <h4><code>initializeAuth()</code></h4>
 <p>Викликається один раз при запуску застосунку (наприклад, в <code>App.vue</code> або у guard-і роутера <code>beforeEach</code>). Зчитує <code>localStorage</code> і відновлює <code>token</code>, <code>refreshToken</code> та <code>currentUser</code> у стані Pinia. Під час відновлення застосовується нормалізація ролі.</p>
@@ -37,14 +37,14 @@ error | string \| null | Повідомлення про помилку післ
 <p>Нормалізує роль, записує у <code>currentUser</code> та серіалізує користувача в <code>localStorage</code>. <code>setCurrentUser</code> є псевдонімом <code>setUser</code> для сумісності з іншими частинами застосунку.</p>
 <h4><code>getDashboardRouteByRole(role: string)</code></h4>
 <p>Чиста допоміжна функція. Повертає <code>'/organizer/dashboard'</code> або <code>'/player/dashboard'</code> залежно від нормалізованої ролі. Використовується роутером після входу для перенаправлення на відповідний дашборд.</p>
-<hr>
+
 <h3>Нормалізація ролі</h3>
 <p>Усі значення ролі, що потрапляють до стору, проходять через <code>normalizeRole()</code>:</p>
 <pre><code class="language-ts">const normalizeRole = (role: string): UserRole =&gt;
   role.toLowerCase() === 'organizer' ? 'organizer' : 'player';
 </code></pre>
 <p>Це гарантує, що стор завжди працює з передбачуваним значенням у нижньому регістрі — незалежно від того, що повертає бекенд (<code>'Organizer'</code>, <code>'ORGANIZER'</code>, <code>'organizer'</code> — всі обробляються однаково).</p>
-<hr>
+
 <h3>Схема потоку даних</h3>
 <pre><code>Запуск застосунку
     │
@@ -79,7 +79,7 @@ clearAuth()
     ├── Очищає стан Pinia
     └── Видаляє ключі з localStorage
 </code></pre>
-<hr>
+
 <h3>Приклад використання</h3>
 <pre><code class="language-ts">import { useAuthStore } from '@/stores/authStore';
 
@@ -97,7 +97,7 @@ router.push(route);
 // Вихід
 authStore.logout();
 </code></pre>
-<hr>
+
 <h2>Майбутні стори</h2>
 <p>У міру розвитку застосунку можуть бути додані додаткові Pinia-стори:</p>
 <ul>
