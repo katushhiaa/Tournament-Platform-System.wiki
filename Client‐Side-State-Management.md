@@ -1,15 +1,14 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Client-Side State Management</h1>
+<!--StartFragment--><html><head></head><body>
 <h2>Overview</h2>
 <p>The Tournament Platform client is built with <strong>Vue 3</strong> and uses <strong>Pinia</strong> as the global state management library. Currently the application has one global store — <code>authStore</code> — which manages all authentication state, user identity, and session persistence.</p>
-<hr>
 <h2>authStore</h2>
 <p><strong>File:</strong> <code>client/src/stores/authStore.ts</code><br>
 <strong>Store ID:</strong> <code>auth</code></p>
 <h3>Purpose</h3>
 <p>Manages the authenticated user's session: stores the access token, refresh token, and user profile in memory (reactive Pinia state) and persists them to <code>localStorage</code> so the session survives page reloads.</p>
-<hr>
+
 <h3>State</h3>
 
 Field | Type | Description
@@ -21,7 +20,7 @@ isLoading | boolean | true while a login request is in progress
 error | string \| null | Error message from the last failed login attempt
 
 
-<hr>
+
 <h3>Actions</h3>
 <h4><code>initializeAuth()</code></h4>
 <p>Called once at application startup (e.g. in <code>App.vue</code> or the router <code>beforeEach</code> guard). Reads <code>localStorage</code> and restores <code>token</code>, <code>refreshToken</code>, and <code>currentUser</code> into the Pinia state. Role normalization is applied so the value is always lowercase (<code>'organizer'</code> or <code>'player'</code>).</p>
@@ -37,14 +36,14 @@ error | string \| null | Error message from the last failed login attempt
 <p>Normalizes the role, writes to <code>currentUser</code>, and serializes the user to <code>localStorage</code>. <code>setCurrentUser</code> is an alias for <code>setUser</code> for API compatibility.</p>
 <h4><code>getDashboardRouteByRole(role: string)</code></h4>
 <p>Pure helper. Returns <code>'/organizer/dashboard'</code> or <code>'/player/dashboard'</code> based on the normalized role. Used by the router after login to redirect the user to the correct dashboard.</p>
-<hr>
+
 <h3>Role normalization</h3>
 <p>All role values entering the store are passed through <code>normalizeRole()</code>:</p>
 <pre><code class="language-ts">const normalizeRole = (role: string): UserRole =&gt;
   role.toLowerCase() === 'organizer' ? 'organizer' : 'player';
 </code></pre>
 <p>This ensures the store always works with a lowercase, predictable value regardless of what the backend returns (e.g. <code>'Organizer'</code>, <code>'ORGANIZER'</code>, <code>'organizer'</code> are all treated identically).</p>
-<hr>
+
 <h3>Data flow diagram</h3>
 <pre><code>App startup
     │
@@ -79,7 +78,7 @@ clearAuth()
     ├── Clears Pinia state
     └── Removes localStorage keys
 </code></pre>
-<hr>
+
 <h3>Usage example</h3>
 <pre><code class="language-ts">import { useAuthStore } from '@/stores/authStore';
 
@@ -97,7 +96,7 @@ router.push(route);
 // Logout
 authStore.logout();
 </code></pre>
-<hr>
+
 <h2>Future stores</h2>
 <p>As the application grows, additional Pinia stores may be introduced for:</p>
 <ul>
