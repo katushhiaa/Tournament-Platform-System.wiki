@@ -1,109 +1,110 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
-<h2>Overview</h2>
-<p>The Tournament Platform client is built with <strong>Vue 3</strong> and uses <strong>Pinia</strong> as the global state management library. Currently the application has one global store — <code>authStore</code> — which manages all authentication state, user identity, and session persistence.</p>
+<h2>Загальний опис</h2>
+<p>Клієнтська частина Tournament Platform побудована на <strong>Vue 3</strong> і використовує <strong>Pinia</strong> як бібліотеку глобального управління станом. Наразі в застосунку є один глобальний стор — <code>authStore</code> — який відповідає за стан автентифікації, ідентифікацію користувача та збереження сесії між перезавантаженнями сторінки.</p>
+<hr>
 <h2>authStore</h2>
-<p><strong>File:</strong> <code>client/src/stores/authStore.ts</code><br>
-<strong>Store ID:</strong> <code>auth</code></p>
-<h3>Purpose</h3>
-<p>Manages the authenticated user's session: stores the access token, refresh token, and user profile in memory (reactive Pinia state) and persists them to <code>localStorage</code> so the session survives page reloads.</p>
+<p><strong>Файл:</strong> <code>client/src/stores/authStore.ts</code><br>
+<strong>Ідентифікатор стору:</strong> <code>auth</code></p>
+<h3>Призначення</h3>
+<p>Керує сесією автентифікованого користувача: зберігає токен доступу, рефреш-токен та профіль користувача у реактивному стані Pinia, а також дублює їх у <code>localStorage</code>, щоб сесія не скидалась після перезавантаження сторінки.</p>
+<hr>
+<h3>Стан (State)</h3>
 
-<h3>State</h3>
-
-Field | Type | Description
+Поле | Тип | Опис
 -- | -- | --
-currentUser | IUser \| null | The authenticated user's profile (id, name, email, role)
-token | string \| null | JWT access token for API requests
-refreshToken | string \| null | Refresh token for obtaining a new access token
-isLoading | boolean | true while a login request is in progress
-error | string \| null | Error message from the last failed login attempt
+currentUser | IUser \| null | Профіль автентифікованого користувача (id, ім'я, email, роль)
+token | string \| null | JWT токен доступу для запитів до API
+refreshToken | string \| null | Рефреш-токен для оновлення токена доступу
+isLoading | boolean | true поки виконується запит на вхід
+error | string \| null | Повідомлення про помилку після невдалої спроби входу
 
 
-
-<h3>Actions</h3>
+<hr>
+<h3>Дії (Actions)</h3>
 <h4><code>initializeAuth()</code></h4>
-<p>Called once at application startup (e.g. in <code>App.vue</code> or the router <code>beforeEach</code> guard). Reads <code>localStorage</code> and restores <code>token</code>, <code>refreshToken</code>, and <code>currentUser</code> into the Pinia state. Role normalization is applied so the value is always lowercase (<code>'organizer'</code> or <code>'player'</code>).</p>
+<p>Викликається один раз при запуску застосунку (наприклад, в <code>App.vue</code> або у guard-і роутера <code>beforeEach</code>). Зчитує <code>localStorage</code> і відновлює <code>token</code>, <code>refreshToken</code> та <code>currentUser</code> у стані Pinia. Під час відновлення застосовується нормалізація ролі.</p>
 <h4><code>login(credentials: ILoginRequest)</code></h4>
-<p>Async. Calls <code>authService.login()</code>, then invokes <code>setAuth()</code> with the response. Sets <code>isLoading</code> during the request and writes the error message to <code>error</code> on failure. Throws on error so the calling component can handle UI feedback.</p>
+<p>Асинхронна дія. Викликає <code>authService.login()</code>, після чого передає відповідь у <code>setAuth()</code>. Встановлює <code>isLoading</code> на час запиту та записує повідомлення про помилку в <code>error</code> у разі невдачі. Прокидає помилку далі, щоб компонент міг обробити UI-зворотний зв'язок.</p>
 <h4><code>logout()</code> / <code>clearAuth()</code></h4>
-<p>Clears all state fields and removes all three <code>localStorage</code> keys. <code>logout()</code> is the public entry point; <code>clearAuth()</code> contains the implementation and can also be called directly (e.g. when a 401 response is intercepted in the API layer).</p>
+<p>Очищає всі поля стану та видаляє всі три ключі з <code>localStorage</code>. <code>logout()</code> — публічна точка входу; <code>clearAuth()</code> містить реалізацію і може також викликатись напряму (наприклад, перехоплювачем API при отриманні відповіді 401).</p>
 <h4><code>setAuth(payload: IAuthResponse)</code></h4>
-<p>Convenience method called after a successful login. Delegates to <code>setToken()</code> and <code>setUser()</code> in a single call.</p>
+<p>Зручний метод, який викликається після успішного входу. Делегує виклики до <code>setToken()</code> та <code>setUser()</code> в одній операції.</p>
 <h4><code>setToken(token, refreshToken?)</code></h4>
-<p>Writes the access token (and optionally the refresh token) to both Pinia state and <code>localStorage</code>. If <code>refreshToken</code> is null/undefined, the existing refresh token is removed from storage.</p>
+<p>Записує токен доступу (та за потреби рефреш-токен) у стан Pinia і <code>localStorage</code>. Якщо <code>refreshToken</code> має значення null або undefined — наявний рефреш-токен видаляється зі сховища.</p>
 <h4><code>setUser(user: IUser)</code> / <code>setCurrentUser(user: IUser)</code></h4>
-<p>Normalizes the role, writes to <code>currentUser</code>, and serializes the user to <code>localStorage</code>. <code>setCurrentUser</code> is an alias for <code>setUser</code> for API compatibility.</p>
+<p>Нормалізує роль, записує у <code>currentUser</code> та серіалізує користувача в <code>localStorage</code>. <code>setCurrentUser</code> є псевдонімом <code>setUser</code> для сумісності з іншими частинами застосунку.</p>
 <h4><code>getDashboardRouteByRole(role: string)</code></h4>
-<p>Pure helper. Returns <code>'/organizer/dashboard'</code> or <code>'/player/dashboard'</code> based on the normalized role. Used by the router after login to redirect the user to the correct dashboard.</p>
-
-<h3>Role normalization</h3>
-<p>All role values entering the store are passed through <code>normalizeRole()</code>:</p>
+<p>Чиста допоміжна функція. Повертає <code>'/organizer/dashboard'</code> або <code>'/player/dashboard'</code> залежно від нормалізованої ролі. Використовується роутером після входу для перенаправлення на відповідний дашборд.</p>
+<hr>
+<h3>Нормалізація ролі</h3>
+<p>Усі значення ролі, що потрапляють до стору, проходять через <code>normalizeRole()</code>:</p>
 <pre><code class="language-ts">const normalizeRole = (role: string): UserRole =&gt;
   role.toLowerCase() === 'organizer' ? 'organizer' : 'player';
 </code></pre>
-<p>This ensures the store always works with a lowercase, predictable value regardless of what the backend returns (e.g. <code>'Organizer'</code>, <code>'ORGANIZER'</code>, <code>'organizer'</code> are all treated identically).</p>
-
-<h3>Data flow diagram</h3>
-<pre><code>App startup
+<p>Це гарантує, що стор завжди працює з передбачуваним значенням у нижньому регістрі — незалежно від того, що повертає бекенд (<code>'Organizer'</code>, <code>'ORGANIZER'</code>, <code>'organizer'</code> — всі обробляються однаково).</p>
+<hr>
+<h3>Схема потоку даних</h3>
+<pre><code>Запуск застосунку
     │
     ▼
-initializeAuth()  ──reads──▶  localStorage
-    │                         (token, refreshToken, user)
+initializeAuth()  ──зчитує──▶  localStorage
+    │                           (token, refreshToken, user)
     ▼
-Pinia state restored
+Стан Pinia відновлено
     │
-    ├── isAuthenticated → router guard allows/denies navigation
-    ├── isOrganizer / isPlayer → UI shows role-specific views
-    └── userName → displayed in navigation bar
+    ├── isAuthenticated → guard роутера дозволяє/забороняє навігацію
+    ├── isOrganizer / isPlayer → UI показує відповідні до ролі компоненти
+    └── userName → відображається у навігаційній панелі
 
-Login form
+Форма входу
     │
     ▼
 authStore.login(credentials)
     │
     ▼
-authService.login()  ──POST /api/auth/login──▶  Backend
+authService.login()  ──POST /api/auth/login──▶  Бекенд
     │
     ▼
 setAuth(IAuthResponse)
-    ├── setToken()  ──writes──▶  localStorage (token, refreshToken)
-    └── setUser()   ──writes──▶  localStorage (user JSON)
-                                 Pinia state (currentUser)
+    ├── setToken()  ──записує──▶  localStorage (token, refreshToken)
+    └── setUser()   ──записує──▶  localStorage (user JSON)
+                                  Pinia стан (currentUser)
 
-Logout / 401 interceptor
+Вихід / перехоплення 401
     │
     ▼
 clearAuth()
-    ├── Clears Pinia state
-    └── Removes localStorage keys
+    ├── Очищає стан Pinia
+    └── Видаляє ключі з localStorage
 </code></pre>
-
-<h3>Usage example</h3>
+<hr>
+<h3>Приклад використання</h3>
 <pre><code class="language-ts">import { useAuthStore } from '@/stores/authStore';
 
 const authStore = useAuthStore();
 
-// In router guard
+// У guard-і роутера
 if (!authStore.isAuthenticated) {
   return next('/login');
 }
 
-// Role-based redirect after login
+// Перенаправлення за роллю після входу
 const route = authStore.getDashboardRouteByRole(authStore.currentUser!.role);
 router.push(route);
 
-// Logout
+// Вихід
 authStore.logout();
 </code></pre>
-
-<h2>Future stores</h2>
-<p>As the application grows, additional Pinia stores may be introduced for:</p>
+<hr>
+<h2>Майбутні стори</h2>
+<p>У міру розвитку застосунку можуть бути додані додаткові Pinia-стори:</p>
 <ul>
-<li><code>tournamentStore</code> — list of tournaments, filters, pagination state</li>
-<li><code>notificationStore</code> — toast/alert queue</li>
-<li><code>uiStore</code> — global UI flags (sidebar open, modal state, theme)</li>
+<li><code>tournamentStore</code> — список турнірів, фільтри, стан пагінації</li>
+<li><code>notificationStore</code> — черга сповіщень (toast/alert)</li>
+<li><code>uiStore</code> — глобальні UI-прапорці (відкрита бічна панель, стан модальних вікон, тема)</li>
 </ul>
-<p>Each new store should follow the same pattern: reactive Pinia state, <code>localStorage</code> persistence only where cross-session retention is needed, and clear action names that describe intent.</p></body></html><!--EndFragment-->
+<p>Кожен новий стор має дотримуватись тієї ж схеми: реактивний стан Pinia, збереження в <code>localStorage</code> лише там де потрібна між-сесійна персистентність, та чіткі назви дій, що описують намір.</p></body></html><!--EndFragment-->
 </body>
 </html>
