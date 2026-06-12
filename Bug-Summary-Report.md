@@ -1,8 +1,8 @@
 # Bug Summary Report — Final (Release Candidate)
 
 **Проєкт:** Tournament Platform System
-**Версія:** `v1.0.0-rc.4` (commit `4d304c3`)
-**Дата:** 11.06.2026
+**Версія:** `v1.0.0-rc.6` (commit `2bda67f`)
+**Дата:** 12.06.2026
 **Роль:** Regression Lead — фінальний цикл після масових багфіксів
 
 > ## 🟢 Офіційне підтвердження
@@ -18,7 +18,7 @@
 | Усього зафіксовано (трекер) | 41 (BUG-001…BUG-041) |
 | Виправлено | 40 |
 | By Design | 1 (BUG-014) |
-| Додатково знайдено та закрито на етапі RC | 7 (DEV-416, 447, 448, 449, 450, 451, 452) |
+| Додатково знайдено та закрито на етапі RC | 8 (DEV-416, 447, 448, 449, 450, 451, 452, 453) |
 | **Відкриті S1 / S2** | **0** |
 | Відкриті S3 | 0 |
 | Відкладено (S4, post-RC backlog) | 3 |
@@ -37,7 +37,8 @@
 | DEV-448 | Результат для pending-матчу → WinnerId=Guid.Empty (псування сітки) | S2 | ✅ Fixed | ✅ Live retest (400 reject) |
 | DEV-451 | Race condition: перевищення maxParticipants | S2 | ✅ Fixed | ✅ Live retest 4/4 + guard |
 | DEV-452 | Клієнтський контейнер не стартує (`docker compose up`) | S2 | ✅ Fixed | ✅ Live retest (fresh build) |
-| DEV-450 | Deadlock axios interceptor при 401 на /auth/refresh | S2 | ✅ Fixed | Code review |
+| DEV-450 | Deadlock axios interceptor при 401 на /auth/refresh | S2 | ✅ Fixed | ✅ Виправлено Людою + верифіковано PM (rc.6) |
+| DEV-453 | Refresh token handling + відображення UTC-дат у локальному часі | S2 | ✅ Fixed | ✅ Верифіковано PM 12.06 (commit `7e6bb83`) |
 | DEV-449 | /join/:id мовчазна помилка приєднання | S3 | ✅ Fixed | Code review |
 | DEV-416 | Active Tournaments — відсутня рандомізація без вподобань | S3 | ✅ Fixed | ✅ Live (Fisher-Yates) |
 
