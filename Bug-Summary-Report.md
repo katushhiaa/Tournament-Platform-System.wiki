@@ -105,4 +105,4 @@
 | RTM Final — усі сценарії Passed | ✅ Усі US.01–US.19 — Passed |
 | Bug Summary Report (0 відкритих S1/S2) | ✅ Підтверджено |
 
-**Release Candidate `v1.0.0-rc.4` готовий до promotion у production.**
+**Release Candidate `v1.0.0-rc.6` готовий до promotion у production.**
