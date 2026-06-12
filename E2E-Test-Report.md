@@ -4,7 +4,7 @@
 **Date:** 2026-06-03  
 **Scope:** UC-01 through UC-18 (Authentication, Tournament CRUD, Bracket, Participation, Match Results, My Tournaments, Sport Selection)  
 **Environment:** localhost — Vue 3 frontend (port 5173), ASP.NET Core backend (port 5050), PostgreSQL  
-**Source:** `Test_Cases (2).docx` + code analysis (UC-01..UC-18)
+**Source:** [Test_Cases (2).docx](https://docs.google.com/document/d/1mdvKQvOxbM34-BkYW-Uvp0Z-T1bZ4ZMK/edit?rtpof=true) + code analysis (UC-01..UC-18)
 
 ---
 
